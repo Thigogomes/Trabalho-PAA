@@ -1,0 +1,9 @@
+Reteste dos casos TIMEOUT - Abordagem1/Backtracking.cpp
+Data: 02/12/2026 16:58:46 | Limite por caso: 300s
+
+Arquivo                           N    Valor   Gabarito Status      Nos explor.    Nos podados   Tempo (ms)
+-----------------------------------------------------------------------------------------------------------------------
+aleatoria_N40_1.txt              40        -       1626 TIMEOUT               -              -      >300000
+aleatoria_N40_2.txt              40        -       1550 TIMEOUT               -              -      >300000
+aleatoria_N40_3.txt              40        -       1825 TIMEOUT               -              -      >300000
+aleatoria_N40_4.txt              40        -       1474 TIMEOUT               -              -      >300000

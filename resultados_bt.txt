@@ -1,81 +1,83 @@
 Resultados - Abordagem1/Backtracking.cpp
-Data: 02/12/2026 15:42:45 | Poda por limite fracionario | Sem timeout
+Data: 02/12/2026 15:58:43 | Limite por caso: 60s
 
-Arquivo,N,Valor,Gabarito,Status,Nos explorados,Nos podados,Tempo (ms)
-aleatoria_N10_1.txt,10,349,349,OK,28,17,0.0064
-aleatoria_N10_2.txt,10,301,301,OK,18,11,0.0045
-aleatoria_N10_3.txt,10,393,393,OK,28,16,0.0056
-aleatoria_N10_4.txt,10,460,460,OK,22,12,0.0051
-aleatoria_N10_5.txt,10,418,418,OK,46,28,0.0071
-aleatoria_N20_1.txt,20,907,907,OK,51,32,0.0083
-aleatoria_N20_2.txt,20,785,785,OK,27,16,0.0086
-aleatoria_N20_3.txt,20,971,971,OK,50,32,0.0092
-aleatoria_N20_4.txt,20,841,841,OK,86,51,0.0104
-aleatoria_N20_5.txt,20,640,640,OK,71,44,0.0097
-aleatoria_N30_1.txt,30,1326,1326,OK,37,19,0.0109
-aleatoria_N30_2.txt,30,1212,1212,OK,82,54,0.0124
-aleatoria_N30_3.txt,30,1191,1191,OK,211,153,0.0169
-aleatoria_N30_4.txt,30,1322,1322,OK,151,100,0.0154
-aleatoria_N30_5.txt,30,1166,1166,OK,72,52,0.0117
-aleatoria_N40_1.txt,40,1626,1626,OK,640,493,0.0366
-aleatoria_N40_2.txt,40,1550,1550,OK,156,115,0.0183
-aleatoria_N40_3.txt,40,1825,1825,OK,70,42,0.0163
-aleatoria_N40_4.txt,40,1474,1474,OK,279,212,0.0234
-aleatoria_N40_5.txt,40,1684,1684,OK,134,99,0.017
-aleatoria_N50_1.txt,50,2131,2131,OK,163,103,0.0242
-aleatoria_N50_2.txt,50,2134,2134,OK,186,141,0.0245
-aleatoria_N50_3.txt,50,2185,2185,OK,346,249,0.0318
-aleatoria_N50_4.txt,50,2112,2112,OK,220,154,0.0257
-aleatoria_N50_5.txt,50,1931,1931,OK,168,114,0.0285
-correlacionada_N10_1.txt,10,270,270,OK,80,46,0.0074
-correlacionada_N10_2.txt,10,403,403,OK,597,261,0.0205
-correlacionada_N10_3.txt,10,412,412,OK,38,19,0.0053
-correlacionada_N10_4.txt,10,318,318,OK,479,194,0.0169
-correlacionada_N10_5.txt,10,346,346,OK,109,56,0.0078
-correlacionada_N20_1.txt,20,650,650,OK,1747,1002,0.0625
-correlacionada_N20_2.txt,20,675,675,OK,170,111,0.0132
-correlacionada_N20_3.txt,20,771,771,OK,185,116,0.0124
-correlacionada_N20_4.txt,20,636,636,OK,564,357,0.0244
-correlacionada_N20_5.txt,20,690,690,OK,701,416,0.0289
-correlacionada_N30_1.txt,30,972,972,OK,4667,3263,0.1599
-correlacionada_N30_2.txt,30,1043,1043,OK,163,112,0.0201
-correlacionada_N30_3.txt,30,1029,1029,OK,25509,17696,0.7976
-correlacionada_N30_4.txt,30,1088,1088,OK,113,77,0.014
-correlacionada_N30_5.txt,30,1064,1064,OK,32913,21645,0.9749
-correlacionada_N40_1.txt,40,1418,1418,OK,62331,47038,1.9144
-correlacionada_N40_2.txt,40,1541,1541,OK,6153,4471,0.2455
-correlacionada_N40_3.txt,40,1335,1335,OK,1181,918,0.0525
-correlacionada_N40_4.txt,40,1327,1327,OK,3978,3151,0.1338
-correlacionada_N40_5.txt,40,1244,1244,OK,89,56,0.0175
-correlacionada_N50_1.txt,50,1723,1723,OK,155261,123043,5.0524
-correlacionada_N50_2.txt,50,1673,1673,OK,1361524,1076551,42.9797
-correlacionada_N50_3.txt,50,1793,1793,OK,3799,3139,0.1416
-correlacionada_N50_4.txt,50,1665,1665,OK,253,194,0.0274
-correlacionada_N50_5.txt,50,1766,1766,OK,44104,36016,1.3726
-exemplo_pequeno.txt,3,220,220,OK,12,2,0.0033
-valor_igual_peso_N10_1.txt,10,316,316,OK,64,34,0.0054
-valor_igual_peso_N10_2.txt,10,240,240,OK,18,11,0.004
-valor_igual_peso_N10_3.txt,10,263,263,OK,116,64,0.0067
-valor_igual_peso_N10_4.txt,10,316,316,OK,36,19,0.0047
-valor_igual_peso_N10_5.txt,10,288,288,OK,51,28,0.006
-valor_igual_peso_N20_1.txt,20,631,631,OK,64,45,0.0073
-valor_igual_peso_N20_2.txt,20,563,563,OK,139,89,0.009
-valor_igual_peso_N20_3.txt,20,481,481,OK,59,41,0.007
-valor_igual_peso_N20_4.txt,20,543,543,OK,143,93,0.0094
-valor_igual_peso_N20_5.txt,20,516,516,OK,82,60,0.0078
-valor_igual_peso_N30_1.txt,30,870,870,OK,207,151,0.0163
-valor_igual_peso_N30_2.txt,30,890,890,OK,91,66,0.0113
-valor_igual_peso_N30_3.txt,30,916,916,OK,226,171,0.0142
-valor_igual_peso_N30_4.txt,30,894,894,OK,88,66,0.0097
-valor_igual_peso_N30_5.txt,30,992,992,OK,482,380,0.021
-valor_igual_peso_N40_1.txt,40,1083,1083,OK,518,369,0.025
-valor_igual_peso_N40_2.txt,40,1028,1028,OK,250,200,0.0172
-valor_igual_peso_N40_3.txt,40,1097,1097,OK,74,51,0.0118
-valor_igual_peso_N40_4.txt,40,1174,1174,OK,1033,770,0.0403
-valor_igual_peso_N40_5.txt,40,1224,1224,OK,57,37,0.0112
-valor_igual_peso_N50_1.txt,50,1355,1355,OK,267,211,0.0211
-valor_igual_peso_N50_2.txt,50,1258,1258,OK,335,275,0.023
-valor_igual_peso_N50_3.txt,50,1550,1550,OK,288,230,0.0209
-valor_igual_peso_N50_4.txt,50,1379,1379,OK,55,29,0.0141
-valor_igual_peso_N50_5.txt,50,1432,1432,OK,90,58,0.0162
-Resumo: 76 casos | 76 corretos | 0 errados | 0 erros
+Arquivo                         N    Valor   Gabarito Status      Nos explor.    Nos podados   Tempo (ms)
+--------------------------------------------------------------------------------------------------------------
+aleatoria_N10_1.txt            10      349        349 OK                 1344            321       0.0052
+aleatoria_N10_2.txt            10      301        301 OK                 1276            253        0.005
+aleatoria_N10_3.txt            10      393        393 OK                 1280            251        0.005
+aleatoria_N10_4.txt            10      460        460 OK                 1171            140       0.0048
+aleatoria_N10_5.txt            10      418        418 OK                 1203            180       0.0047
+aleatoria_N20_1.txt            20      907        907 OK              1179565         127600       2.7908
+aleatoria_N20_2.txt            20      785        785 OK              1200002         151427       2.7721
+aleatoria_N20_3.txt            20      971        971 OK              1273607         225032       2.8777
+aleatoria_N20_4.txt            20      841        841 OK              1224276         175701        2.832
+aleatoria_N20_5.txt            20      640        640 OK              1187199         138624       2.7867
+aleatoria_N30_1.txt            30     1326       1326 OK           1170655544       96913721      2799.59
+aleatoria_N30_2.txt            30     1212       1212 OK           1189352622      113067499      2832.22
+aleatoria_N30_3.txt            30     1191       1191 OK           1255047288      178710565      2894.77
+aleatoria_N30_4.txt            30     1322       1322 OK           1232072081      158330258      2871.06
+aleatoria_N30_5.txt            30     1166       1166 OK           1258061053      182046336      2877.22
+aleatoria_N40_1.txt            40        -       1626 TIMEOUT               -              -       >60000
+aleatoria_N40_2.txt            40        -       1550 TIMEOUT               -              -       >60000
+aleatoria_N40_3.txt            40        -       1825 TIMEOUT               -              -       >60000
+aleatoria_N40_4.txt            40        -       1474 TIMEOUT               -              -       >60000
+aleatoria_N40_5.txt            40        -       1684 TIMEOUT               -              -       >60000
+aleatoria_N50_1.txt            50        -       2131 TIMEOUT               -              -       >60000
+aleatoria_N50_2.txt            50        -       2134 TIMEOUT               -              -       >60000
+aleatoria_N50_3.txt            50        -       2185 TIMEOUT               -              -       >60000
+aleatoria_N50_4.txt            50        -       2112 TIMEOUT               -              -       >60000
+aleatoria_N50_5.txt            50        -       1931 TIMEOUT               -              -       >60000
+correlacionada_N10_1.txt       10      270        270 OK                 1174            143       0.0048
+correlacionada_N10_2.txt       10      403        403 OK                 1214            191       0.0046
+correlacionada_N10_3.txt       10      412        412 OK                 1289            266       0.0047
+correlacionada_N10_4.txt       10      318        318 OK                 1195            172       0.0046
+correlacionada_N10_5.txt       10      346        346 OK                 1194            165       0.0047
+correlacionada_N20_1.txt       20      650        650 OK              1177220         128645       2.7571
+correlacionada_N20_2.txt       20      675        675 OK              1206741         154946       2.9351
+correlacionada_N20_3.txt       20      771        771 OK              1133425          82318       2.7034
+correlacionada_N20_4.txt       20      636        636 OK              1212962         161037       3.1033
+correlacionada_N20_5.txt       20      690        690 OK              1179255         130680       2.9991
+correlacionada_N30_1.txt       30      972        972 OK           1224984703      151242880      2846.19
+correlacionada_N30_2.txt       30     1043       1043 OK           1177778845      101554304      2797.48
+correlacionada_N30_3.txt       30     1029       1029 OK           1260007397      183720164       2887.8
+correlacionada_N30_4.txt       30     1088       1088 OK           1202086072      125972037       2822.8
+correlacionada_N30_5.txt       30     1064       1064 OK           1271009699      194853742      2906.78
+correlacionada_N40_1.txt       40        -       1418 TIMEOUT               -              -       >60000
+correlacionada_N40_2.txt       40        -       1541 TIMEOUT               -              -       >60000
+correlacionada_N40_3.txt       40        -       1335 TIMEOUT               -              -       >60000
+correlacionada_N40_4.txt       40        -       1327 TIMEOUT               -              -       >60000
+correlacionada_N40_5.txt       40        -       1244 TIMEOUT               -              -       >60000
+correlacionada_N50_1.txt       50        -       1723 TIMEOUT               -              -       >60000
+correlacionada_N50_2.txt       50        -       1673 TIMEOUT               -              -       >60000
+correlacionada_N50_3.txt       50        -       1793 TIMEOUT               -              -       >60000
+correlacionada_N50_4.txt       50        -       1665 TIMEOUT               -              -       >60000
+correlacionada_N50_5.txt       50        -       1766 TIMEOUT               -              -       >60000
+exemplo_pequeno.txt             3      220        220 OK                   14              1       0.0011
+valor_igual_peso_N10_1.txt     10      316        316 OK                 1208            185       0.0068
+valor_igual_peso_N10_2.txt     10      240        240 OK                 1362            339        0.007
+valor_igual_peso_N10_3.txt     10      263        263 OK                 1262            239       0.0051
+valor_igual_peso_N10_4.txt     10      316        316 OK                 1264            241        0.005
+valor_igual_peso_N10_5.txt     10      288        288 OK                 1112             89       0.0046
+valor_igual_peso_N20_1.txt     20      631        631 OK              1190703         139422       2.8448
+valor_igual_peso_N20_2.txt     20      563        563 OK              1219014         167349       2.8634
+valor_igual_peso_N20_3.txt     20      481        481 OK              1232791         180432         3.07
+valor_igual_peso_N20_4.txt     20      543        543 OK              1251961         200206       3.0936
+valor_igual_peso_N20_5.txt     20      516        516 OK              1160708         108903       2.9921
+valor_igual_peso_N30_1.txt     30      870        870 OK           1234803669      158593782      2906.65
+valor_igual_peso_N30_2.txt     30      890        890 OK           1232781029      159039206      2848.15
+valor_igual_peso_N30_3.txt     30      916        916 OK           1156027298       79993145      2772.03
+valor_igual_peso_N30_4.txt     30      894        894 OK           1208877748      132747927      2839.48
+valor_igual_peso_N30_5.txt     30      992        992 OK           1188668646      112710317      2777.85
+valor_igual_peso_N40_1.txt     40        -       1083 TIMEOUT               -              -       >60000
+valor_igual_peso_N40_2.txt     40        -       1028 TIMEOUT               -              -       >60000
+valor_igual_peso_N40_3.txt     40        -       1097 TIMEOUT               -              -       >60000
+valor_igual_peso_N40_4.txt     40        -       1174 TIMEOUT               -              -       >60000
+valor_igual_peso_N40_5.txt     40        -       1224 TIMEOUT               -              -       >60000
+valor_igual_peso_N50_1.txt     50        -       1355 TIMEOUT               -              -       >60000
+valor_igual_peso_N50_2.txt     50        -       1258 TIMEOUT               -              -       >60000
+valor_igual_peso_N50_3.txt     50        -       1550 TIMEOUT               -              -       >60000
+valor_igual_peso_N50_4.txt     50        -       1379 TIMEOUT               -              -       >60000
+valor_igual_peso_N50_5.txt     50        -       1432 TIMEOUT               -              -       >60000
+
+Resumo: 76 casos | 46 corretos | 0 errados | 30 timeout

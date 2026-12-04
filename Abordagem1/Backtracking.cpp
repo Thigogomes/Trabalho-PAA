@@ -1,4 +1,4 @@
-// Trabalho PAA - Mochila 0/1 resolvida com backtracking
+// Trabalho PAA - Mochila 0/1 - Abordagem 1: Backtracking (DFS com poda de viabilidade)
 //
 // Para testar:
 //   g++ -std=c++17 -O2 -o backtracking Backtracking.cpp
@@ -12,124 +12,75 @@
 //   2 7
 //   1 4
 
-#include <algorithm>
 #include <chrono>
 #include <iostream>
-#include <limits>
 #include <vector>
 
 using namespace std;
 
-// id preserva a posição original da caixa após ordenar por valor/peso
 struct Item {
     long long w, v;
-    int id;
 };
 
-int n;                  // quantidade de caixas
-long long W;            // capacidade da mochila
-vector<Item> items;
-vector<char> taken;     // marca o que foi pego no caminho atual
-vector<char> bestTaken; // cópia do taken da melhor solução achada
-long long best = 0;
-unsigned long long explored = 0;
-unsigned long long pruned = 0;
+int n;                   // quantidade de caixas
+long long W;             // capacidade do caminhao
+vector<Item> items;      // caixas, na ordem da entrada (sem reordenar)
+vector<char> X;          // decisoes do caminho atual (x_i)
+vector<char> OptX;       // decisoes da melhor solucao encontrada
+long long OptP = 0;      // valor da melhor solucao
+unsigned long long explored = 0;  // nos visitados
+unsigned long long pruned = 0;    // ramos "incluir" descartados por inviabilidade
 
-long double upperBound(int level, long long weight, long long value) {
-    long long room = W - weight;
-    long double bound = static_cast<long double>(value);
-
-    for (int i = level; i < n; ++i) {
-        const Item& it = items[i];
-        if (it.v <= 0) continue;
-
-        if (it.w <= room) {
-            room -= it.w;
-            bound += static_cast<long double>(it.v);
-        } else {
-            if (room > 0 && it.w > 0) {
-                bound += static_cast<long double>(it.v) * room / it.w;
-            }
-            break;
-        }
-    }
-
-    return bound;
-}
-
-void backtrack(int level, long long weight, long long value) {
+// KNAPSACK2(l, CurW): decide sobre a caixa l.
+// CurP acumula a soma de v_i * x_i, para nao recalcular em cada folha.
+void knapsack2(int l, long long curW, long long curP) {
     ++explored;
 
-    if (value > best) {
-        best = value;
-        bestTaken = taken;
-    }
-
-    if (level == n) return;
-
-    if (upperBound(level, weight, value) <= static_cast<long double>(best)) {
-        ++pruned;
+    // Folha: solucao completa. Atualiza o melhor valor, se for o caso.
+    if (l == n) {
+        if (curP > OptP) {
+            OptP = curP;
+            OptX = X;
+        }
         return;
     }
 
-    const Item& it = items[level];
-
-    if (weight + it.w <= W) {
-        taken[level] = 1;
-        backtrack(level + 1, weight + it.w, value + it.v);
-        taken[level] = 0;
+    // Poda de viabilidade: o ramo x_l = 1 so existe se a caixa couber (C_l = {1, 0}).
+    if (curW + items[l].w <= W) {
+        X[l] = 1;
+        knapsack2(l + 1, curW + items[l].w, curP + items[l].v);
+        X[l] = 0;
     } else {
-        ++pruned;
+        ++pruned;   // C_l = {0}
     }
 
-    backtrack(level + 1, weight, value);
+    // Ramo x_l = 0 (sempre viavel)
+    knapsack2(l + 1, curW, curP);
 }
 
 int main() {
-    if (!(cin >> n >> W)) {
-        return 1;
-    }
+    if (!(cin >> n >> W)) return 1;
 
     items.resize(n);
-    for (int i = 0; i < n; ++i) {
-        cin >> items[i].w >> items[i].v;
-        items[i].id = i;
-    }
+    for (int i = 0; i < n; ++i) cin >> items[i].w >> items[i].v;
+
+    X.assign(n, 0);
+    OptX.assign(n, 0);
 
     auto t0 = chrono::steady_clock::now();
-    sort(items.begin(), items.end(), [](const Item& a, const Item& b) {
-        long double ratioA = a.w == 0
-                                 ? (a.v > 0 ? numeric_limits<long double>::infinity()
-                                            : -numeric_limits<long double>::infinity())
-                                 : static_cast<long double>(a.v) / a.w;
-        long double ratioB = b.w == 0
-                                 ? (b.v > 0 ? numeric_limits<long double>::infinity()
-                                            : -numeric_limits<long double>::infinity())
-                                 : static_cast<long double>(b.v) / b.w;
-        if (ratioA != ratioB) return ratioA > ratioB;
-        return a.id < b.id;
-    });
-
-    taken.assign(n, 0);
-    bestTaken.assign(n, 0);
-
-    backtrack(0, 0, 0);
+    knapsack2(0, 0, 0);   // primeira chamada: l = CurW = 0
     auto t1 = chrono::steady_clock::now();
     double ms = chrono::duration<double, milli>(t1 - t0).count();
 
-    vector<int> chosen;
     long long totalW = 0;
+    cout << "Valor otimo: " << OptP << "\n";
+    cout << "Caixas: ";
     for (int i = 0; i < n; ++i)
-        if (bestTaken[i]) {
-            chosen.push_back(items[i].id + 1);
+        if (OptX[i]) {
+            cout << i + 1 << ' ';
             totalW += items[i].w;
         }
-    sort(chosen.begin(), chosen.end());
-
-    cout << "Valor otimo: " << best << "\n";
-    cout << "Peso total: " << totalW << " / " << W << "\n";
-    cout << "Caixas: ";
-    for (int id : chosen) cout << id << ' ';
+    cout << "\nPeso total: " << totalW << " / " << W;
     cout << "\nNos explorados: " << explored << "\nNos podados: " << pruned
          << "\nTempo (ms): " << ms << "\n";
     return 0;
