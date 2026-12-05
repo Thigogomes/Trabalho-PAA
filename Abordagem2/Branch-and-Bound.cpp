@@ -1,28 +1,4 @@
-// Mochila 0/1 - Abordagem 2: Branch-and-Bound (best-first com limite fracionário)
-/*
- * COMO RODAR O PROGRAMA
- *
- * Passo 1: Preencha o arquivo entrada.txt (e salve) no formato:
- *            N W
- *            peso1 valor1
- *            peso2 valor2
- *            ...
- *          Exemplo:
- *            4 7
- *            3 12
- *            4 10
- *            2 7
- *            1 4
- *
- * Passo 2: Compile o código:
- *            g++ -std=c++17 -O2 -o branch_and_bound Branch-and-Bound.cpp
- *
- * Passo 3: Execute o programa:
- *            ./branch_and_bound < entrada.txt
- *
- * Passo 4: Veja o resultado no terminal (valor ótimo, caixas escolhidas,
- *          nós explorados, nós podados e tempo).
- */
+// Abordagem 2: Branch-and-Bound best-first.
 
 #include <algorithm>
 #include <chrono>

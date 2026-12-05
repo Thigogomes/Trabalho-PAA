@@ -1,16 +1,4 @@
-// Trabalho PAA - Mochila 0/1 - Abordagem 1: Backtracking (DFS com poda de viabilidade)
-//
-// Para testar:
-//   g++ -std=c++17 -O2 -o backtracking Backtracking.cpp
-//   ./backtracking < entrada.txt
-//
-// O entrada.txt tem na primeira linha N e W (quantidade de caixas e capacidade),
-// e depois uma linha "peso valor" pra cada caixa. Ex:
-//   4 7
-//   3 12
-//   4 10
-//   2 7
-//   1 4
+//Abordagem 1: backtracking com poda de viabilidade.
 
 #include <chrono>
 #include <iostream>
